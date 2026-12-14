@@ -1,0 +1,4 @@
+view,bins,mean_disp_px,median_disp_px,mean_disp_pctH,mean_null_px,mean_sync_z,share_bins_pct_ge_95,corr_1s_vs_05s,notes
+human,240,363.3228,344.1568,33.6410,426.6985,0.5698,0.1625,0.9530,
+pet,240,448.6636,431.8700,41.5429,467.2429,0.1570,0.0292,0.9578,
+pet - human (paired seconds),240,85.3408,,,,-0.4128,,,"block sign-flip (10 s): p_disp=0.000, p_z=0.000"

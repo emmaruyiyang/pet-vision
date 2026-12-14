@@ -121,8 +121,11 @@ def fig_delta(names, data, depth, out):
 #  monocular depth model, which this project's own audit failed (asked how
 #  high the camera is, it answers ~3.1 m for both views). The two agree, so
 #  the one that does not need the depth model leads.
-PANELS = [("sky_share", "sky share of the forward 90\u00b0 field"),
-          ("open_share", "openness: sky, or beyond 10 camera heights")]
+#  Only sky share is plotted. Openness tells the same story and needs the
+#  depth model on top of the segmenter, so it stays a printed robustness
+#  check rather than a second panel the reader has to reconcile.
+PANELS = [("sky_share", "sky share of the forward 90\u00b0 field")]
+ALSO = [("open_share", "openness: sky, or beyond 10 camera heights")]
 
 
 def fig_2x2(depth, _metric, out):
@@ -136,8 +139,9 @@ def fig_2x2(depth, _metric, out):
             hollow.append(place == "indoor")
             cells.append(m)
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.4, 4.8), dpi=150, sharex=True)
-    for ax, (key, title) in zip(axes, PANELS):
+    fig, axes = plt.subplots(1, len(PANELS), figsize=(6.8, 4.8), dpi=150,
+                             squeeze=False)
+    for ax, (key, title) in zip(axes[0], PANELS):
         vals = [depth[lab.split(" \u00b7 ")[0]][1][key][m] * 100
                 for lab, m in zip(labels, cells)]
         parts = ax.violinplot(vals, showextrema=False, widths=0.8)
@@ -163,16 +167,22 @@ def fig_2x2(depth, _metric, out):
             print(f"  {lab.replace(chr(10), ' '):<22} median {np.median(v):5.1f}"
                   f"   IQR {np.percentile(v, 25):5.1f}-{np.percentile(v, 75):5.1f}")
 
-    fig.text(0.5, 0.035,
+    for key, _ in ALSO:
+        print(f"\n{key}, % of frame  (not plotted; robustness check)")
+        for lab, m in zip(labels, cells):
+            v = depth[lab.split(" \u00b7 ")[0]][1][key][m] * 100
+            print(f"  {lab.replace(chr(10), ' '):<22} median {np.median(v):5.1f}"
+                  f"   IQR {np.percentile(v, 25):5.1f}-{np.percentile(v, 75):5.1f}")
+
+    fig.text(0.5, 0.01,
              "The indoor cells are ONE fixed scene sampled every second, not a "
-             "sample of indoor scenes \u2014 their width is measurement spread, "
-             "not scene variety.\nSky share needs only the segmenter; openness "
-             "also needs the depth model. They agree.",
+             "sample of indoor scenes \u2014\ntheir width is measurement "
+             "spread, not scene variety.",
              ha="center", color=MUTED, fontsize=8.5, linespacing=1.6)
     fig.suptitle("Viewpoint \u00d7 setting: going indoors costs the lower "
                  "viewpoint much more\ndot = median, bar = interquartile range",
-                 color=INK, fontsize=12)
-    fig.tight_layout(rect=(0, 0.13, 1, 0.90))
+                 color=INK, fontsize=12, y=0.99)
+    fig.tight_layout(rect=(0, 0.10, 1, 0.94))
     fig.savefig(out, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     return out

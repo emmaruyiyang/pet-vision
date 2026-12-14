@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live gaze on the walk</title>
+<style>
+  :root{
+    --bg:#09090b; --panel:#0e0e11;
+    --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.14);
+    --text:#e8e8ea; --dim:#75757e; --faint:#4a4a53;
+    --human:#8fb8d8; --dog:#d8a657; --gaze:#ffd678;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg)}
+  body{margin:0;color:var(--text);-webkit-font-smoothing:antialiased;
+       font:400 14px/1.6 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+  .wrap{max-width:1360px;margin:0 auto;padding:0 40px 80px}
+  @media (max-width:760px){.wrap{padding:0 18px 60px}}
+
+  /* ---------- masthead ---------- */
+  header{padding:54px 0 0}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+           color:var(--faint);margin-bottom:14px}
+  h1{font-size:30px;line-height:1.25;margin:0 0 14px;font-weight:300;letter-spacing:-.01em}
+  h1 b{font-weight:500}
+  .sub{color:var(--dim);font-size:12.5px;line-height:1.75;max-width:700px}
+  .rule{height:1px;background:var(--line);margin:34px 0 0}
+
+  /* ---------- viewpoint rail ---------- */
+  .rail{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);
+        margin-bottom:22px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .tab{appearance:none;background:none;border:0;border-bottom:1px solid transparent;
+       padding:16px 20px 14px;cursor:pointer;color:var(--dim);text-align:left;
+       white-space:nowrap;transition:color .15s,border-color .15s;margin-bottom:-1px;
+       font-family:inherit}
+  .tab:first-child{padding-left:0}
+  .tab:hover{color:var(--text)}
+  .tab b{display:block;font-size:13.5px;font-weight:450;letter-spacing:.01em}
+  .tab small{display:block;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;
+             color:var(--faint);margin-top:4px}
+  .tab[aria-selected="true"]{color:var(--text)}
+  .tab[aria-selected="true"] small{color:var(--dim)}
+
+  /* ---------- transport ---------- */
+  .bar{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin-bottom:18px;row-gap:12px}
+  .seg{display:flex;align-items:center;gap:10px;padding:0 20px;
+       border-right:1px solid var(--line);height:34px;flex:none}
+  .seg:first-child{padding-left:0}
+  .seg:last-child{border-right:0}
+  button.ctl{appearance:none;background:none;border:1px solid var(--line2);
+       border-radius:2px;padding:0 14px;height:28px;cursor:pointer;color:var(--text);
+       font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+       transition:.15s;min-width:72px}
+  button.ctl:hover{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.3)}
+  .toggle{display:flex;border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+  .toggle button{appearance:none;background:none;border:0;color:var(--dim);
+       font:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+       padding:0 14px;height:28px;cursor:pointer;transition:.15s}
+  .toggle button+button{border-left:1px solid var(--line2)}
+  .toggle button:hover{color:var(--text)}
+  .toggle button[aria-pressed="true"]{background:var(--text);color:#09090b}
+  .pdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;
+        vertical-align:1px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+  .toggle button small{font-size:9.5px;letter-spacing:.06em;text-transform:none;opacity:.7;margin-left:5px}
+  .clock{font-variant-numeric:tabular-nums;color:var(--dim);font-size:12px;
+         letter-spacing:.03em;min-width:128px;white-space:nowrap}
+  .clock b{color:var(--text);font-weight:450}
+  .mlbl{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .mval{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:38px}
+  input[type=range]{appearance:none;background:none;height:14px;cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--line2)}
+  input[type=range]::-webkit-slider-thumb{appearance:none;width:9px;height:9px;border-radius:50%;
+       background:var(--text);margin-top:-4px}
+  input[type=range]::-moz-range-track{height:1px;background:var(--line2)}
+  input[type=range]::-moz-range-thumb{width:9px;height:9px;border-radius:50%;border:0;background:var(--text)}
+  #seek{flex:1;min-width:150px}
+  .chk{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .chk input{appearance:none;width:11px;height:11px;border:1px solid var(--line2);
+             border-radius:2px;cursor:pointer;margin:0}
+  .chk input:checked{background:var(--text);border-color:var(--text)}
+  .dimmed{opacity:.26;pointer-events:none;transition:opacity .2s}
+
+  /* ---------- stage ---------- */
+  .panel{background:var(--panel);border:1px solid var(--line)}
+  .phead{display:flex;align-items:center;gap:11px;padding:16px 20px 13px}
+  .dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .pname{font-size:12.5px;color:var(--text);font-weight:450}
+  .pcond{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .cwrap{position:relative;background:#000;aspect-ratio:16/9}
+  .cwrap video,.cwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .cwrap canvas{pointer-events:none}
+
+  .stages{display:grid;grid-template-columns:1fr;gap:14px}
+  .stages.two{grid-template-columns:1fr 1fr}
+  @media (max-width:900px){.stages.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Pet Vision · 5 participants · 2 videos · 240 s each</div>
+    <h1>Live gaze on the <b>walk</b></h1>
+    <div class="sub">Five people each watched the same four minutes of the walk twice: once filmed
+      at human eye height, once at the dog's. Pick a viewpoint — or both, side by side on one clock — and any of the participants, and the
+      video plays with their gaze on it — a <b>heat map</b> of where the selected people are looking
+      right now, and each one's live <b>scanpath</b>.</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="rail" id="tabs" role="tablist"></div>
+
+  <div class="bar">
+    <div class="seg">
+      <span class="mlbl">Participants</span>
+      <span class="toggle" id="people"></span>
+      <button class="ctl" id="all" style="min-width:56px">All</button>
+    </div>
+    <div class="seg">
+      <span class="mlbl">Layers</span>
+      <label class="chk"><input type="checkbox" id="lHeat" checked><span class="mlbl">Heat map</span></label>
+      <label class="chk"><input type="checkbox" id="lScan" checked><span class="mlbl">Scanpath</span></label>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="seg">
+      <button class="ctl" id="play">Play</button>
+      <button class="ctl" id="restart">Restart</button>
+    </div>
+    <div class="seg" style="flex:1;min-width:240px">
+      <span class="clock" id="clock"><b>0.00</b> / 240.00 s</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+    </div>
+    <div class="seg">
+      <span class="mlbl">Speed</span>
+      <input type="range" id="speed" min="0.25" max="4" step="0.25" value="1" style="width:76px">
+      <span class="mval" id="speedv">1×</span>
+    </div>
+    <div class="seg" id="segTrail">
+      <span class="mlbl">Trail</span>
+      <input type="range" id="trail" min="0.3" max="8" step="0.1" value="2.5" style="width:76px">
+      <span class="mval" id="trailv">2.5s</span>
+      <label class="chk"><input type="checkbox" id="full"><span class="mlbl">Full path</span></label>
+    </div>
+    <div class="seg" id="segHeat">
+      <span class="mlbl">Heat window</span>
+      <input type="range" id="win" min="0.5" max="20" step="0.5" value="2" style="width:76px">
+      <span class="mval" id="winv">2.0s</span>
+      <label class="chk"><input type="checkbox" id="cum"><span class="mlbl">Since start</span></label>
+    </div>
+    <div class="seg">
+      <label class="chk"><input type="checkbox" id="sound" checked><span class="mlbl">Sound</span></label>
+    </div>
+  </div>
+
+  <div class="stages" id="stages"></div>
+</div>
+
+<script>
+//  The heat map uses the colour map and the opacity of the photograph page's
+//  rendered heat maps (matplotlib "inferno", alpha .55, Gaussian sigma 60 px).
+const INFERNO = "00000402010a04031207051b0b072410092d150b371b0c41210c4a280b532f0a5b3609613d0965440a684a0c6b510e6c59106e5f136e65156e6c186e721a6e781c6d7f1e6c85216b8c23699225689827669f2a63a52c60ab2f5eb1325ab73557bf3952c43c4eca404acf4446d44842d94d3dde5238e25734e65d2fea632aed6925f06f20f3761bf57d15f78410f98b0bfa9407fb9b06fca309fcaa0ffcb216fbba1ffac228f9c932f7d13df5d949f4e156f2e865f1ef75f3f586f6fa96fcffa4";
+const LUT = []; for (let i=0;i<INFERNO.length;i+=6)
+  LUT.push([0,2,4].map(k=>parseInt(INFERNO.substr(i+k,2),16)));
+const GW = 192, GH = 108, SIGMA = 6;          // 10 stimulus px per cell, sigma 60 px
+//  One colour per participant, kept clear of the heat map's purple-orange-yellow
+//  and of the two viewpoint colours.
+const PCOLOR = {P1:"#4fd2ff", P2:"#63e6a4", P3:"#ff7ab8", P4:"#f2f2f2", P5:"#a993ff"};
+const rgb = h => [1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(",");
+const HEIGHTS = {human:"1.6 m", pet:"0.45 m"};
+//  The three ways to watch: one viewpoint, or both side by side on one clock.
+const MODES = {
+  human: {keys:["human"], label:"Human eye height", small:"Human · 1.6 m · 240 s"},
+  pet:   {keys:["pet"],   label:"Dog eye height",   small:"Dog · 0.45 m · 240 s"},
+  both:  {keys:["human","pet"], label:"Side by side", small:"Human | Dog · one clock"},
+};
+const SYNC_TOL = 0.08;   // s: a follower further than this from the leader is snapped back
+
+let DATA, mode = "human", selected = new Set(), pids = [];
+let stages = [];         // one per video on screen; stages[0] leads the clock
+const host = document.getElementById("stages");
+const heatCv = document.createElement("canvas"); heatCv.width = GW; heatCv.height = GH;
+const heatCtx = heatCv.getContext("2d");
+const heatImg = heatCtx.createImageData(GW, GH);
+const kernel = (()=>{ const k = Math.ceil(SIGMA*3), a = [];
+  for (let i=-k;i<=k;i++) a.push(Math.exp(-(i*i)/(2*SIGMA*SIGMA)));
+  const s = a.reduce((p,q)=>p+q,0); return a.map(v=>v/s); })();
+const $ = id => document.getElementById(id);
+
+if (window.__DATA__) queueMicrotask(()=>{ DATA = window.__DATA__; init(); });
+else fetch("data.json").then(r=>r.json()).then(d=>{ DATA = d; init(); });
+
+function init(){
+  DATA.recordings.forEach(r=>{ r.t = Float32Array.from(r.t); r.x = Float32Array.from(r.x);
+                               r.y = Float32Array.from(r.y); });
+  pids = [...new Set(DATA.recordings.map(r=>r.pid))].sort();
+  pids.forEach(p=>selected.add(p));
+
+  const tabs = $("tabs");
+  Object.entries(MODES).forEach(([k, m])=>{
+    const b = document.createElement("button");
+    b.className = "tab"; b.setAttribute("role","tab"); b.dataset.k = k;
+    b.innerHTML = `<b>${m.label}</b><small>${m.small}</small>`;
+    b.onclick = ()=>setMode(k);
+    tabs.appendChild(b);
+  });
+
+  const people = $("people");
+  pids.forEach(p=>{
+    const r = DATA.recordings.find(q=>q.pid===p);
+    const b = document.createElement("button");
+    b.dataset.pid = p;
+    b.innerHTML = `<i class="pdot" style="background:${PCOLOR[p]}"></i>${p}<small>${r.participant}</small>`;
+    b.onclick = ()=>togglePid(p);
+    people.appendChild(b);
+  });
+  $("all").onclick = ()=>{
+    if (selected.size === pids.length) selected.clear(); else pids.forEach(p=>selected.add(p));
+    syncPeople();
+  };
+
+  setMode("human");
+  requestAnimationFrame(tick);
+}
+
+function togglePid(p){ selected.has(p) ? selected.delete(p) : selected.add(p); syncPeople(); }
+
+// ---------- stages ----------
+function makeStage(k){
+  const v = DATA.videos[k];
+  const panel = document.createElement("div");
+  panel.className = "panel";
+  panel.innerHTML = `<div class="phead"><span class="dot" style="background:${v.color}"></span>
+      <span class="pname">${v.label} · ${HEIGHTS[k]}</span><span class="pcond">${v.short}</span></div>
+    <div class="cwrap"><video playsinline preload="auto" muted></video><canvas></canvas></div>`;
+  host.appendChild(panel);
+  const st = { k, panel, vid: panel.querySelector("video"), cv: panel.querySelector("canvas"),
+               wrap: panel.querySelector(".cwrap"),
+               recs: DATA.recordings.filter(r=>r.stimulus===k), ctx: null, W: 0, H: 0 };
+  st.vid.src = v.src;
+  st.vid.playbackRate = +$("speed").value;
+  st.vid.addEventListener("seeked", ()=>drawStage(st));
+  return st;
+}
+
+function setMode(k){
+  const lead = stages[0], t = lead ? lead.vid.currentTime : 0, was = lead ? !lead.vid.paused : false;
+  stages.forEach(s=>{ s.vid.pause(); s.vid.removeAttribute("src"); s.vid.load(); });
+  host.innerHTML = "";
+  mode = k;
+  [...$("tabs").children].forEach(b=>{
+    const on = b.dataset.k === k;
+    b.setAttribute("aria-selected", on);
+    b.style.borderBottomColor = !on ? "transparent"
+      : b.dataset.k === "both" ? "var(--text)" : DATA.videos[b.dataset.k].color;
+  });
+  host.classList.toggle("two", MODES[k].keys.length > 1);
+  stages = MODES[k].keys.map(makeStage);
+  wireLead();
+  syncSound();
+  resize();
+  //  Wait until every video can seek, put them all at the old time, then resume.
+  Promise.all(stages.map(s=>new Promise(res=>{
+    if (s.vid.readyState >= 1) res(); else s.vid.addEventListener("loadedmetadata", res, {once:true});
+  }))).then(()=>{
+    stages.forEach(s=>{ s.vid.currentTime = Math.min(t, s.vid.duration - 0.1); });
+    if (was) playAll();
+  });
+  syncPeople();
+}
+
+function wireLead(){
+  const v = stages[0].vid;
+  v.addEventListener("play",  ()=>{ $("play").textContent = "Pause"; });
+  v.addEventListener("pause", ()=>{ $("play").textContent = "Play"; stages.forEach(s=>s.vid.pause()); draw(); });
+  v.addEventListener("ended", ()=>{ $("play").textContent = "Play"; stages.forEach(s=>s.vid.pause()); });
+  v.addEventListener("seeked", ()=>{ updateClock(); });
+}
+
+function playAll(){
+  const t = stages[0].vid.currentTime;
+  stages.slice(1).forEach(s=>{ if (Math.abs(s.vid.currentTime - t) > SYNC_TOL) s.vid.currentTime = t; });
+  stages.forEach(s=>s.vid.play());
+}
+function pauseAll(){ stages.forEach(s=>s.vid.pause()); }
+function seekAll(t){ stages.forEach(s=>{ s.vid.currentTime = t; }); draw(); }
+
+function syncSound(){
+  const on = $("sound").checked;
+  stages.forEach((s,i)=>{ s.vid.muted = !(on && i === 0); });
+}
+
+function syncPeople(){
+  document.querySelectorAll("#people button").forEach(b=>
+    b.setAttribute("aria-pressed", selected.has(b.dataset.pid)));
+  draw();
+}
+
+// ---------- drawing ----------
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  stages.forEach(s=>{
+    s.W = s.wrap.clientWidth; s.H = Math.round(s.W * 9 / 16);
+    s.cv.width = Math.round(s.W*dpr); s.cv.height = Math.round(s.H*dpr);
+    s.ctx = s.cv.getContext("2d");
+    s.ctx.setTransform(dpr,0,0,dpr,0,0);
+  });
+  draw();
+}
+let rtimer = null;
+window.addEventListener("resize", ()=>{ clearTimeout(rtimer); rtimer = setTimeout(resize, 120); });
+
+// index of the last sample at or before t
+function lastAt(arr, t){
+  let lo = 0, hi = arr.length - 1, ans = -1;
+  while (lo <= hi){ const m = (lo+hi)>>1; if (arr[m] <= t){ ans = m; lo = m+1; } else hi = m-1; }
+  return ans;
+}
+
+function drawHeat(st, clock, shown){
+  const {ctx, W, H} = st;
+  const cum = $("cum").checked;
+  const t0 = cum ? -1 : clock - +$("win").value;
+  const grid = new Float32Array(GW*GH);
+  let n = 0;
+  const sx = GW / DATA.stim_w, sy = GH / DATA.stim_h;
+  for (const r of shown){
+    const hi = lastAt(r.t, clock);
+    for (let i = hi; i >= 0 && r.t[i] > t0; i--){
+      const gx = Math.floor(r.x[i]*sx), gy = Math.floor(r.y[i]*sy);
+      if (gx < 0 || gy < 0 || gx >= GW || gy >= GH) continue;
+      grid[gy*GW+gx] += 1; n++;
+    }
+  }
+  if (!n) return;
+  // separable Gaussian blur
+  const k = kernel, kr = (k.length-1)/2, tmp = new Float32Array(GW*GH);
+  for (let y=0;y<GH;y++) for (let x=0;x<GW;x++){
+    let s = 0; const row = y*GW;
+    for (let j=-kr;j<=kr;j++){ const xx = x+j; if (xx>=0 && xx<GW) s += grid[row+xx]*k[j+kr]; }
+    tmp[row+x] = s;
+  }
+  let mx = 0;
+  for (let y=0;y<GH;y++) for (let x=0;x<GW;x++){
+    let s = 0;
+    for (let j=-kr;j<=kr;j++){ const yy = y+j; if (yy>=0 && yy<GH) s += tmp[yy*GW+x]*k[j+kr]; }
+    grid[y*GW+x] = s; if (s > mx) mx = s;
+  }
+  const d = heatImg.data;
+  for (let i=0;i<GW*GH;i++){
+    const c = LUT[Math.min(LUT.length-1, Math.floor(grid[i]/mx*(LUT.length-1)))];
+    d[i*4] = c[0]; d[i*4+1] = c[1]; d[i*4+2] = c[2]; d[i*4+3] = 255;
+  }
+  heatCtx.putImageData(heatImg, 0, 0);
+  ctx.save();
+  ctx.globalAlpha = 0.55;
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(heatCv, 0, 0, W, H);
+  ctx.restore();
+}
+
+//  The scanpath of one participant, drawn as on the photograph page — dark casing
+//  then a bright core for the trail, and the dwell ring — in that participant's colour.
+function drawScan(st, r, clock, label){
+  const {ctx, W, H} = st;
+  const sx = W / DATA.stim_w, sy = H / DATA.stim_h;
+  const t = r.t, trailS = +$("trail").value;
+  const col = PCOLOR[r.pid] || "#ffd678", c = rgb(col);
+  const hi = lastAt(t, clock);
+  if (hi < 0) return;
+  const GAP = 0.1;   // seconds without a valid sample: blink or markers lost
+
+  if ($("full").checked){
+    ctx.strokeStyle = `rgba(${c},.3)`; ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (let i=0;i<=hi;i++){
+      const X = r.x[i]*sx, Y = r.y[i]*sy;
+      (i && t[i]-t[i-1] < GAP) ? ctx.lineTo(X,Y) : ctx.moveTo(X,Y);
+    }
+    ctx.stroke();
+  }
+
+  const t0 = clock - trailS;
+  let start = hi; while (start>0 && t[start-1] >= t0) start--;
+  for (let pass=0; pass<2; pass++){
+    for (let i=start; i<hi; i++){
+      if (t[i+1]-t[i] >= GAP) continue;
+      const a = Math.max(0, 1 - (clock - t[i]) / trailS);
+      ctx.strokeStyle = pass ? `rgba(${c},${0.95*a})` : `rgba(8,8,10,${0.5*a})`;
+      ctx.lineWidth = pass ? 1.5 : 3.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(r.x[i]*sx, r.y[i]*sy);
+      ctx.lineTo(r.x[i+1]*sx, r.y[i+1]*sy);
+      ctx.stroke();
+    }
+  }
+
+  if (clock - t[hi] > GAP) return;   // gaze lost right now: no head
+
+  let j = hi; while (j>0 && t[hi]-t[j-1] < 0.25) j--;
+  let spread = 0;
+  for (let i=j;i<=hi;i++) spread = Math.max(spread, Math.hypot(r.x[i]-r.x[hi], r.y[i]-r.y[hi]));
+  const still = Math.max(0, 1 - spread/90);
+  const rad = 6 + 11*still;
+  const X = r.x[hi]*sx, Y = r.y[hi]*sy;
+  const g = ctx.createRadialGradient(X,Y,0,X,Y,rad*2.1);
+  g.addColorStop(0, `rgba(${c},${0.30+0.30*still})`);
+  g.addColorStop(1, `rgba(${c},0)`);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X,Y,rad*2.1,0,7); ctx.fill();
+  ctx.lineWidth = 2.2; ctx.strokeStyle = "rgba(8,8,10,.8)";
+  ctx.beginPath(); ctx.arc(X,Y,rad,0,7); ctx.stroke();
+  ctx.lineWidth = 1.4; ctx.strokeStyle = col;
+  ctx.beginPath(); ctx.arc(X,Y,rad,0,7); ctx.stroke();
+  ctx.fillStyle = "#fff";
+  ctx.beginPath(); ctx.arc(X,Y,2.6,0,7); ctx.fill();
+
+  if (label){
+    ctx.font = "500 10px -apple-system,'Helvetica Neue',Helvetica,Arial,sans-serif";
+    ctx.textBaseline = "middle";
+    const tx = X + rad + 5, ty = Y - rad*0.6;
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(8,8,10,.8)"; ctx.strokeText(r.pid, tx, ty);
+    ctx.fillStyle = col; ctx.fillText(r.pid, tx, ty);
+  }
+}
+
+//  Each stage draws at its own video's time, so the gaze always sits on the frame shown.
+function drawStage(st){
+  if (!st.ctx || !DATA) return;
+  const clock = st.vid.currentTime || 0;
+  st.ctx.clearRect(0,0,st.W,st.H);
+  const shown = st.recs.filter(r=>selected.has(r.pid));
+  if ($("lHeat").checked) drawHeat(st, clock, shown);
+  if ($("lScan").checked) shown.forEach(r=>drawScan(st, r, clock, shown.length > 1));
+}
+function draw(){ stages.forEach(drawStage); updateClock(); }
+
+function tick(){
+  const lead = stages[0];
+  if (lead && !lead.vid.paused){
+    const t = lead.vid.currentTime;
+    stages.slice(1).forEach(s=>{
+      if (s.vid.paused && !lead.vid.ended) s.vid.play();
+      if (Math.abs(s.vid.currentTime - t) > SYNC_TOL) s.vid.currentTime = t;
+    });
+    draw();
+  }
+  requestAnimationFrame(tick);
+}
+
+function dur(){ const v = stages[0] && stages[0].vid; return v && isFinite(v.duration) ? v.duration : DATA.duration_s; }
+function now(){ return stages[0] ? stages[0].vid.currentTime || 0 : 0; }
+let seeking = false;
+function updateClock(){
+  const clock = now();
+  $("clock").innerHTML = `<b>${clock.toFixed(2)}</b> / ${dur().toFixed(2)} s`;
+  if (!seeking) $("seek").value = Math.round(clock/dur()*1000);
+}
+
+// ---------- controls ----------
+$("play").onclick = ()=>{ stages[0].vid.paused ? playAll() : pauseAll(); };
+$("restart").onclick = ()=>seekAll(0);
+const seek = $("seek");
+seek.addEventListener("pointerdown", ()=>{ seeking = true; });
+seek.addEventListener("pointerup", ()=>{ seeking = false; });
+seek.oninput = e=>seekAll(e.target.value/1000*dur());
+$("speed").oninput = e=>{
+  stages.forEach(s=>{ s.vid.playbackRate = +e.target.value; });
+  $("speedv").textContent = (+e.target.value).toString()+"×";
+};
+$("trail").oninput = e=>{ $("trailv").textContent = (+e.target.value).toFixed(1)+"s"; draw(); };
+$("win").oninput = e=>{ $("winv").textContent = (+e.target.value).toFixed(1)+"s"; draw(); };
+function syncLayers(){
+  $("segTrail").classList.toggle("dimmed", !$("lScan").checked);
+  $("segHeat").classList.toggle("dimmed", !$("lHeat").checked);
+  $("win").disabled = $("cum").checked;
+  draw();
+}
+["lHeat","lScan","full","cum"].forEach(id=>$(id).onchange = syncLayers);
+$("sound").onchange = syncSound;
+window.addEventListener("keydown", e=>{
+  if (e.target.tagName === "INPUT" && e.target.type !== "range" && e.target.type !== "checkbox") return;
+  if (e.code === "Space"){ e.preventDefault(); $("play").click(); }
+  if (e.code === "ArrowLeft"){ e.preventDefault(); seekAll(Math.max(0, now()-0.5)); }
+  if (e.code === "ArrowRight"){ e.preventDefault(); seekAll(Math.min(dur(), now()+0.5)); }
+  if (e.code === "KeyH"){ const c = $("lHeat"); c.checked = !c.checked; syncLayers(); }
+  if (e.code === "KeyS"){ const c = $("lScan"); c.checked = !c.checked; syncLayers(); }
+  if (e.code === "KeyB"){ setMode(mode === "both" ? "human" : "both"); }
+});
+</script>
+</body>
+</html>

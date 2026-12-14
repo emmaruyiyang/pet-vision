@@ -1,0 +1,11 @@
+sec,tv_dwell,tv_area,bias_gap,top_human,top_pet,top_bias_human,top_bias_pet,scene
+0,0.5020,0.0972,0.5808,ground,structure,ground,structure,A
+62,0.4297,0.1140,0.5027,structure,structure,ground,structure,E
+69,0.4927,0.1681,0.5837,sky,structure,vegetation,structure,C
+120,0.5872,0.3455,0.6089,sky,structure,sky,structure,G
+127,0.5226,0.3062,0.5447,sky,structure,sky,structure,G
+134,0.6448,0.2750,0.7626,sky,structure,sky,structure,G
+139,0.7276,0.3525,0.6915,sky,ground,sky,ground,G
+144,0.6503,0.3245,0.5933,sky,structure,sky,structure,G
+148,0.6644,0.2869,0.6545,sky,structure,sky,human,G
+152,0.5243,0.3395,0.5717,sky,structure,sky,vegetation,G

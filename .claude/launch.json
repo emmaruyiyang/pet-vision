@@ -5,10 +5,19 @@
       "name": "viz",
       "runtimeExecutable": "python3",
       "runtimeArgs": [
-        "viz/serve.py",
+        "docs/serve.py",
         "8777"
       ],
       "port": 8777
+    },
+    {
+      "name": "viz-alt",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "docs/serve.py",
+        "8778"
+      ],
+      "port": 8778
     }
   ]
 }

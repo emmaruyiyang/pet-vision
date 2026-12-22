@@ -2,7 +2,7 @@
 
     python scripts/questionnaire_table.py   # needs openpyxl (not in .venv)
 
-Writes questionaire/survey_raw.xlsx: name, the designs picked (as IDs, labels and one 0/1
+Writes data/questionnaire/survey_raw.xlsx: name, the designs picked (as IDs, labels and one 0/1
 column per design), and the open-ended answer exactly as transcribed. Nothing is edited or
 translated. The researcher's own pilot run is kept but marked "pilot", and the vote totals
 under the table count participants only.
@@ -18,7 +18,7 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 ROOT = Path(__file__).resolve().parent.parent
-Q = ROOT / "questionaire"
+Q = ROOT / "data" / "questionnaire"
 PILOT = {"ruyi yang"}
 TZ = ZoneInfo("America/New_York")
 F = "Arial"
@@ -68,7 +68,7 @@ def main():
         ws.cell(tot, c, f'=SUMIFS({col}2:{col}{last},$B$2:$B${last},"participant")')
     ws.cell(tot + 1, 1, "Note")
     ws.cell(tot + 1, 2, "D1–D6 = 1 if the person picked that design. Totals exclude the pilot row. "
-            "Source: questionaire/survey-*.json, exported by scripts/questionnaire_table.py.")
+            "Source: data/questionnaire/survey-*.json, exported by scripts/questionnaire_table.py.")
 
     # design key
     ws.cell(tot + 3, 1, "Design key")

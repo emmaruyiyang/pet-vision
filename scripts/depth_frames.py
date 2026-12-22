@@ -53,7 +53,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from aoi_frames import Segmenter, NAMES, DEFAULT_MODEL, load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
-PAIRED = ROOT / "frames_paired"
+PAIRED = ROOT / "data" / "frames_paired"
 OUT = ROOT / "analysis" / "aoi"
 
 DEPTH_MODEL = "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf"

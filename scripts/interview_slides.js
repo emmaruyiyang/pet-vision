@@ -1,6 +1,6 @@
 // Three slides on the post-viewing interviews, styled after "Pet Vision — SCI 6384 Final.pptx":
 // white ground, caps eyebrow in Public Sans, EB Garamond titles, a short black rule over each
-// block, greys for body text. Numbers come from questionaire/interview_summary.md.
+// block, greys for body text. Numbers come from data/questionnaire/interview_summary.md.
 //
 //   NODE_PATH=<dir with pptxgenjs> node scripts/interview_slides.js [out.pptx] [--only N]
 //
@@ -10,7 +10,7 @@ const path = require("path");
 const pptxgen = require("pptxgenjs");
 
 const SKILL = process.env.PPTX_SKILL || "";
-const out = process.argv[2] || path.join(__dirname, "..", "questionaire", "Pet Vision — interview results.pptx");
+const out = process.argv[2] || path.join(__dirname, "..", "data", "questionnaire", "Pet Vision — interview results.pptx");
 const onlyIdx = process.argv.indexOf("--only");
 const ONLY = onlyIdx > 0 ? Number(process.argv[onlyIdx + 1]) : 0;
 

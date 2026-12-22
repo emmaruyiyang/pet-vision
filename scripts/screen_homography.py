@@ -52,7 +52,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-SESSIONS = ROOT / "pupil_eye_tracking"
+SESSIONS = ROOT / "data" / "pupil_eye_tracking"
 OUT = ROOT / "viewer" / "data"
 
 SCENE_W, SCENE_H = 1600, 1200      # the Neon scene camera

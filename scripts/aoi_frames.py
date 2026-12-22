@@ -2,7 +2,7 @@
 """AOI composition of the paired frames, with no eye tracking involved.
 
 This answers "what is IN the picture at each height", not "where did anyone
-look". Every frame of frames_paired/ is segmented with an ADE20K model, the
+look". Every frame of data/frames_paired/ is segmented with an ADE20K model, the
 150 classes are collapsed to a handful of AOI groups, and the share of the
 frame each group covers is written out. Human and dog panels are the same
 instant, so every row pairs with its counterpart by pair_index.
@@ -39,7 +39,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from segment_frames import AOI as BASE_AOI, build_lookup  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
-PAIRED = ROOT / "frames_paired"
+PAIRED = ROOT / "data" / "frames_paired"
 OUT = ROOT / "analysis" / "aoi"
 
 # the dog's own body and other animals; see the module docstring

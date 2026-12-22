@@ -2,8 +2,8 @@
 
     .venv/bin/python scripts/questionnaire_votes.py
 
-Reads questionaire/survey-*.json, skips the researcher's own pilot entry, and writes
-questionaire/design_votes.png. Every selection counts as one vote: two participants
+Reads data/questionnaire/survey-*.json, skips the researcher's own pilot entry, and writes
+data/questionnaire/design_votes.png. Every selection counts as one vote: two participants
 picked two designs, so the votes add up to more than the number of participants.
 """
 import json
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-Q = ROOT / "questionaire"
+Q = ROOT / "data" / "questionnaire"
 EXCLUDE = {"ruyi yang"}  # the researcher's pilot run, not a participant
 
 SHORT = {

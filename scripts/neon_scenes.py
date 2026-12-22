@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scenes A-H: how alike the five participants looked, per view (analysis 4).
 
-A scene is a place (questionaire/scene_board/segments.json), so A, E and F
+A scene is a place (data/questionnaire/scene_board/segments.json), so A, E and F
 pool more than one stretch of the video. Per scene and view:
 
   heat map      each participant's gaze over all the scene's stretches,

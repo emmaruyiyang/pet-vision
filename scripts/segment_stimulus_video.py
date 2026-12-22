@@ -36,7 +36,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "analysis" / "aoi" / "stimulus_seg"
-SRC = ROOT / "stimulus_video"   # copied from the KINGSTON drive; git-ignored
+SRC = ROOT / "data" / "stimulus_video"   # copied from the KINGSTON drive; git-ignored
 VIDEOS = {"human": SRC / "human-vision-169.mp4", "pet": SRC / "pet-vision-169.mp4"}
 MODEL = "nvidia/segformer-b4-finetuned-ade-512-512"
 IN = 512

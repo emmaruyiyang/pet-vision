@@ -1,7 +1,7 @@
 """Shared loading and drawing helpers for the Neon version1 analyses.
 
 Used by neon_sync.py, neon_scenes.py and neon_gaze_height.py. Gaze comes from
-pupil_eye_tracking/version1_processed/<label>/gaze.csv (written by
+data/pupil_eye_tracking/version1_processed/<label>/gaze.csv (written by
 neon_v1_preprocess.py); only valid, on-screen samples are kept. Coordinates are
 stimulus pixels, 1920x1080; t is seconds into the 240 s stimulus video, which
 the human-height and dog-height videos share.
@@ -16,13 +16,13 @@ import pandas as pd
 from scipy.ndimage import gaussian_filter
 
 ROOT = Path(__file__).resolve().parent.parent
-PROC = ROOT / "pupil_eye_tracking" / "version1_processed"
+PROC = ROOT / "data" / "pupil_eye_tracking" / "version1_processed"
 OUT = ROOT / "analysis" / "neon_v1"
-SCENE_DIR = ROOT / "questionaire" / "scene_board"
-FRAMES = ROOT / "questionaire" / "scene_frames"
-# The two stimuli, copied from the KINGSTON drive into stimulus_video/ (git-ignored).
-VIDEO = {"human": ROOT / "stimulus_video" / "human-vision-169.mp4",
-         "pet": ROOT / "stimulus_video" / "pet-vision-169.mp4"}
+SCENE_DIR = ROOT / "data" / "questionnaire" / "scene_board"
+FRAMES = ROOT / "data" / "questionnaire" / "scene_frames"
+# The two stimuli, copied from the KINGSTON drive into data/stimulus_video/ (git-ignored).
+VIDEO = {"human": ROOT / "data" / "stimulus_video" / "human-vision-169.mp4",
+         "pet": ROOT / "data" / "stimulus_video" / "pet-vision-169.mp4"}
 
 W, H = 1920, 1080
 DUR = 240.0

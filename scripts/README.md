@@ -22,7 +22,7 @@ a chart never costs half an hour.
 ```
                      A/export/pet-vision-combined.mp4
                                   │
-            extract_paired_frames.py   (→ frames_paired/, 1 fps pairs)
+            extract_paired_frames.py   (→ data/frames_paired/, 1 fps pairs)
                                   │
         ┌─────────────────────────┼──────────────────────────┐
         │                         │                          │
@@ -45,10 +45,15 @@ a chart never costs half an hour.
                    imu_plots.py        imu_attitude.py
 ```
 
-The eye-tracking side, separate from both:
+The first eye-tracking study (one participant, photographs), separate from both.
+Its inputs — `viewer/`, `eyetracking_n1/`, `stimulus_pairs/` and `build_stimuli.py` — were removed in December 2026, so this
+branch can no longer be rerun; what it produced stays in `analysis/aoi/` (figures
+12–15, 18, 21 and their CSVs). To bring the inputs back:
+`git checkout 0e0fe7e^ -- viewer` and
+`git checkout 0e0fe7e -- eyetracking_n1 stimulus_pairs scripts/build_stimuli.py`.
 
 ```
-      pupil_eye_tracking/<session>/        (Neon native recording)
+      data/pupil_eye_tracking/<session>/        (Neon native recording)
                     │
         viewer/export_data.py   (→ viewer/data/<session>.json)
         screen_trace.py         (→ viewer/data/<session>.trace.json, optional)
@@ -73,7 +78,6 @@ Standing on their own, needing none of the above:
 
 - `dog_vision.py` — the dichromat transform, run on any image or folder
 - `dog_vision_figure.py` — what that transform does to urban target colours
-- `build_stimuli.py` — cuts a stimulus set out of `stimulus_pairs/`
 - `sphere_geometry.py` / `segment_frames.py` — the 360 machinery, for
   equirectangular sources; the combined export is rectilinear, so the current
   pipeline does not use them

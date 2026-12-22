@@ -38,7 +38,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-SESSIONS = ROOT / "pupil_eye_tracking"
+SESSIONS = ROOT / "data" / "pupil_eye_tracking"
 OUT = ROOT / "viewer" / "data"
 W, H = 160, 120            # enough to see a whole-screen change, cheap to decode
 BRIGHT_PCT = 88            # pixels above this percentile count as "the screen"

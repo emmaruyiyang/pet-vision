@@ -41,12 +41,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from aoi_frames import NAMES, build_lut  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-PROC = ROOT / "pupil_eye_tracking" / "version1_processed"
+PROC = ROOT / "data" / "pupil_eye_tracking" / "version1_processed"
 SEG = ROOT / "analysis" / "aoi" / "stimulus_seg"
 OUT = ROOT / "analysis" / "neon_v1"
-SCENES = ROOT / "questionaire" / "scene_board" / "segments.json"
-VIDEO = {"human": str(ROOT / "stimulus_video" / "human-vision-169.mp4"),
-         "pet": str(ROOT / "stimulus_video" / "pet-vision-169.mp4")}
+SCENES = ROOT / "data" / "questionnaire" / "scene_board" / "segments.json"
+VIDEO = {"human": str(ROOT / "data" / "stimulus_video" / "human-vision-169.mp4"),
+         "pet": str(ROOT / "data" / "stimulus_video" / "pet-vision-169.mp4")}
 SW, SH = 1920, 1080
 GW, GH = 256, 144
 CELL = SW / GW                      # 7.5 stimulus px per label cell

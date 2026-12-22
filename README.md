@@ -3,9 +3,9 @@
 What a walk looks like from 0.45 m instead of 1.6 m.
 
 Two cameras recorded the same 35-minute walk at the same instants — one at human
-eye height, one on a harness on the dog's back — and a separate eye-tracking
-session put one person in front of photographs taken from both heights. This
-repository holds the analysis of both, and a site that plays the results back.
+eye height, one on a harness on the dog's back — and five people then watched four
+minutes of it, from each height, on a Neon eye tracker. This repository holds the
+analysis of both, and a site that plays the results back.
 
 **→ [The visualisations](https://www.ruyiyang.com/pet-vision/)**
 
@@ -27,18 +27,16 @@ domain means <code>emmaruyiyang.github.io/pet-vision/</code> redirects here.</su
 | &emsp;[`aoi/`](analysis/aoi/) | the walk: the CSVs everything is drawn from, and the figures. [`analysis/aoi/README.md`](analysis/aoi/README.md) says what one row is, and which columns carry a warning |
 | &emsp;[`imu/`](analysis/imu/) | 20 Hz body motion, and the walking stops found in it |
 | &emsp;[`neon_v1/`](analysis/neon_v1/) | the five-participant Neon study: gaze height, gazed-at objects, scenes and synchrony |
-| [`eyetracking_n1/`](eyetracking_n1/) | the stimuli as shown, and the trial table |
+| [`data/`](data/) | what the scripts read: |
+| &emsp;`apriltags.jpg` | AprilTags tag36h11 0–23, the tags framed around the screen for the Neon sessions |
+| &emsp;`pupil_eye_tracking/`, `questionnaire/`, `experiment_photo/` | on disk only: raw Neon recordings, and participants' surveys, interviews and photos (see below) |
+| [`deliverable/`](deliverable/) | the final deck and the Assignment 3B PDF; the rendered videos are on Google Drive, linked from [`deliverable/README.md`](deliverable/README.md) |
 
 ## Read it with these in mind
 
-**n = 1.** One participant, one dog, one walk. This is a pipeline running end to
-end and a look at whether the manipulation did anything — not a result about
-people or about dogs.
-
-**Gaze is placed to tens of stimulus pixels, not single ones.** The homography
-comes from the monitor's own outline rather than from AprilTags. In this session
-the rectified screen measures aspect 1.43 against the stimulus's 1.78, so
-vertical positions are compressed by about 20%; horizontal is unaffected.
+**Small numbers.** One dog, one walk, five viewers. This is a pipeline running
+end to end and a look at whether the manipulation did anything — not a result
+about people or about dogs.
 
 **`ground` excludes grass**, which ADE20K files under vegetation, and distances
 ending `_cam` are in camera heights rather than metres. Far-field depth in this
@@ -48,8 +46,12 @@ data is not trustworthy; the near field is.
 
 The raw capture is too large for a repository and is not in it: the Neon scene
 and sensor video, the extracted frame pairs, and the full-length demo renders.
-`.gitignore` lists them with the script that rebuilds each. Everything the
-figures and the site are drawn from — the CSVs — is in the repo.
+Participants' names, survey answers, interviews and session photos are kept out
+because this repository is public. `.gitignore` lists all of these, with the
+script that rebuilds each where one does. Everything the figures and the site
+are drawn from — the CSVs — is in the repo.
+
+To rerun the scripts: `uv venv && uv pip install -r requirements.txt` (Python 3.11).
 
 ---
 

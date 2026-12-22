@@ -2,7 +2,7 @@
 """Export the five-participant video session into docs/gaze-live/data.json.
 
 Reads what scripts/neon_v1_preprocess.py wrote into
-pupil_eye_tracking/version1_processed/: recordings.csv (who watched which
+data/pupil_eye_tracking/version1_processed/: recordings.csv (who watched which
 video, and when it started), applied_offsets.json (the corrections), and each
 recording's gaze.csv (200 Hz, already trimmed to the 240 s clip and mapped
 into stimulus pixels, 1920x1080).
@@ -14,7 +14,7 @@ back; the page clips them, and leaves them out of the heat map.
 The two videos are separate files in docs/media/, re-encoded once:
 
     for n in pet human; do
-      ffmpeg -y -i "stimulus_video/$n-vision-169.mp4" \\
+      ffmpeg -y -i "data/stimulus_video/$n-vision-169.mp4" \\
         -vf "scale=960:540,fps=30" -c:v libx264 -preset slow -crf 28 \\
         -pix_fmt yuv420p -c:a aac -b:a 64k -ac 1 -movflags +faststart \\
         docs/media/walk-$n-960.mp4
@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "pupil_eye_tracking" / "version1_processed"
+SRC = ROOT / "data" / "pupil_eye_tracking" / "version1_processed"
 OUT = ROOT / "docs" / "gaze-live"
 STIM_W, STIM_H, CLIP_S = 1920, 1080, 240.0
 TARGET_HZ = 60.0

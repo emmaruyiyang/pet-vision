@@ -43,7 +43,7 @@ STAGES (run in order; each caches what the next one reads)
            the same stimulus frame. It cannot replace tagcal: it pulls
            everyone toward the group and the group itself is uncalibrated.
 
-Outputs: pupil_eye_tracking/version1_processed/
+Outputs: data/pupil_eye_tracking/version1_processed/
     recordings.csv                     one row per recording: who, which video, start
     tag_calibration.csv / .png         shawn's tag fixations and the offset from them
     screen_fit.csv                     lucas's on-screen share per vertical offset
@@ -71,10 +71,10 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-RAW = ROOT / "pupil_eye_tracking" / "version1"
-OUT = ROOT / "pupil_eye_tracking" / "version1_processed"
+RAW = ROOT / "data" / "pupil_eye_tracking" / "version1"
+OUT = ROOT / "data" / "pupil_eye_tracking" / "version1_processed"
 CACHE = OUT / "_cache"
-STIM_DIR = ROOT / "stimulus_video"   # copied from the KINGSTON drive; git-ignored
+STIM_DIR = ROOT / "data" / "stimulus_video"   # copied from the KINGSTON drive; git-ignored
 STIMULI = {"pet": "pet-vision-169.mp4", "human": "human-vision-169.mp4"}
 STIM_W, STIM_H, CLIP_S = 1920, 1080, 240.0
 

@@ -43,7 +43,7 @@ from PIL import Image  # noqa: E402
 from aoi_plots import AOI_DIR, SEDENTARY, INK, MUTED, HUMAN, DOG, load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
-PAIRED = ROOT / "frames_paired"
+PAIRED = ROOT / "data" / "frames_paired"
 OUT = ROOT / "analysis" / "aoi"
 
 

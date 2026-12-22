@@ -42,7 +42,7 @@ from aoi_plots import AOI_DIR, INK, MUTED, style  # noqa: E402
 from gaze_on_stimulus import load_trials, STIM  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-REC = ROOT / "pupil_eye_tracking"
+REC = ROOT / "data" / "pupil_eye_tracking"
 OUT = AOI_DIR
 CONDS = ["human", "dog", "dog_dichromat"]
 COLS = {"human": "#2b6cb0", "dog": "#c05621", "dog_dichromat": "#7c5cbf"}

@@ -8,14 +8,14 @@ __pycache__/
 .DS_Store
 
 # 1.2 GB of Neon scene / sensor video and raw gaze — the original capture
-pupil_eye_tracking/
+data/pupil_eye_tracking/
 
 # 1.8 GB: the two 240 s stimuli the Neon participants watched, copied from the
 # KINGSTON drive (pet-vision-video/16_9/)
-stimulus_video/
+data/stimulus_video/
 
 # 4186 extracted frames, 559 MB — rebuilt by scripts/extract_paired_frames.py
-frames_paired/
+data/frames_paired/
 
 # 1.9 GB + 124 MB + 50 MB demo renders — rebuilt by scripts/aoi_video.py
 analysis/aoi/*.mp4
@@ -28,8 +28,8 @@ docs/standalone-build/
 
 # Participants' names, survey answers and interviews, and photos of the
 # sessions: kept on disk, out of this public repository
-questionaire/
-experiment_photo/
+data/questionnaire/
+data/experiment_photo/
 
 # Rendered videos, 96 MB – 864 MB: over or near GitHub's 100 MB per-file limit
 deliverable/*.mp4

@@ -3,8 +3,8 @@
 
 The source is 1920x2160: top half = human / high viewpoint, bottom half =
 dog / low viewpoint, time-synchronised. This samples 1 frame per real second
-from BOTH panels at the SAME source timestamp, so frames_paired/human/NNNNN.jpg
-and frames_paired/dog/NNNNN.jpg are always the same instant.
+from BOTH panels at the SAME source timestamp, so data/frames_paired/human/NNNNN.jpg
+and data/frames_paired/dog/NNNNN.jpg are always the same instant.
 
 Sampling: a FIXED offset each second (default t = 0.5, 1.5, 2.5 ...), the
 same timestamp for both panels, so pairing is correct by construction. There

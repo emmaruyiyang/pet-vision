@@ -23,7 +23,7 @@ depth estimation.
 Walking frames only: the nine-minute indoor sit is one fixed scene and would
 otherwise contribute a quarter of every band.
 
-Writes aoi/05_elevation_profile.png and aoi/06_disagreement_map.png.
+Writes analysis/aoi/05_elevation_profile.png and analysis/aoi/06_disagreement_map.png.
 """
 
 import argparse

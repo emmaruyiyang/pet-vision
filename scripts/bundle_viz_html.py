@@ -18,8 +18,8 @@ publishing the site does not need it, since fetch() works fine over http.
 
 Usage
 -----
-    python3 scripts/bundle_viz_html.py                 # both pages
-    python3 scripts/bundle_viz_html.py gaze-by-scene
+    python3 scripts/bundle_viz_html.py                 # every page in PAGES
+    python3 scripts/bundle_viz_html.py live-aoi
 """
 
 import base64, json, mimetypes, shutil, sys
@@ -33,7 +33,6 @@ OUT = VIZ / "standalone-build"
 #  (path relative to docs/, the src spelling in the page) and gets copied next
 #  to the HTML with the page rewritten to its bare name
 PAGES = {
-    "gaze-by-scene": ("gaze-by-scene.html", []),
     "live-aoi": ("human-dog-live-aoi.html",
                  [("media/walk-05-10.mp4", "../media/walk-05-10.mp4")]),
 }

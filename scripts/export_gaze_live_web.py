@@ -8,8 +8,7 @@ recording's gaze.csv (200 Hz, already trimmed to the 240 s clip and mapped
 into stimulus pixels, 1920x1080).
 
 Keeps only valid samples (>= 3 tags, not in a blink, glasses worn) and
-decimates them to ~60 Hz, as export_gaze_web.py does for the photograph
-session. Off-screen samples are kept, so a trail can leave the frame and come
+decimates them to ~60 Hz. Off-screen samples are kept, so a trail can leave the frame and come
 back; the page clips them, and leaves them out of the heat map.
 
 The two videos are separate files in docs/media/, re-encoded once:

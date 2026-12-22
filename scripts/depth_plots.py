@@ -15,7 +15,7 @@ enclosed than the geometry alone would make it.
 
 Walking frames only. See depth_frames.py for why nothing here is a height band.
 
-Writes aoi/07_openness.png and aoi/08_obstacles.png.
+Writes analysis/aoi/07_openness.png and analysis/aoi/08_obstacles.png.
 """
 
 import argparse

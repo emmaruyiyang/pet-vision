@@ -19,7 +19,7 @@ and therefore does not drift:
                   this is close to the median; a gap between them means a few
                   large movements rather than steady motion.
 
-Writes aoi/18_head_motion.png and aoi/head_motion.csv.
+Writes analysis/aoi/18_head_motion.png and analysis/aoi/head_motion.csv.
 
 Usage
 -----

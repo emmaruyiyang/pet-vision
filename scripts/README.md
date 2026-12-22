@@ -4,7 +4,7 @@ Everything that reads the footage or draws a figure. Run them from the project
 root, not from in here — they locate the data folders relative to their own
 parent directory, so `python3 scripts/aoi_plots.py` works and `cd scripts &&
 python3 aoi_plots.py` also works, but a copy of a script somewhere else will
-not find `aoi/`.
+not find `analysis/aoi/`.
 
 Two kinds of file, and the difference decides how long you wait:
 
@@ -34,13 +34,13 @@ a chart never costs half an hour.
   walk_contrasts.py ────── reads both aoi_shares and depth_metrics
   binocular_field.py ───── reads elev_azim_shares
   divergence_sheet.py                                 isovist.py
-  stop_context.py ──────── also reads imu/imu.csv
+  stop_context.py ──────── also reads analysis/imu/imu.csv
   aoi_video.py
 
 
                      A/dog/VID_…_013.insv + _014.insv
                                   │
-                        imu_extract.py   (→ imu/imu.csv, 20 Hz)
+                        imu_extract.py   (→ analysis/imu/imu.csv, 20 Hz)
                                   │
                    imu_plots.py        imu_attitude.py
 ```
@@ -106,7 +106,6 @@ Standing on their own, needing none of the above:
 | `gaze_headmotion.py` | item 22: head angular speed per trial from the Neon's own gyroscope — a null result by design, there to rule head motion out |
 | `gaze_aoi.py` | items 19 and the quantitative half of 18: segments the stimuli, scores each gaze sample by semantic class, and reports dwell share minus area share so the two heights can be compared although they frame different amounts of ground |
 | `gaze_on_stimulus.py` | items 18 and 21: heat maps and scanpaths on the stimulus, one row per scene and one column per condition, so a scene's human / dog / dichromat versions sit side by side |
-|  `export_gaze_web.py` | the data half of `docs/gaze-by-scene/`: gaze per trial in stimulus pixels, decimated to ~60 Hz, a downscaled copy of each stimulus, and the link to each trial’s heat map |
 | `export_aoi_video_web.py` | the data half of `docs/live-aoi/`: composition, depth, divergence and IMU for one excerpt of the walk, keyed on source time |
 | `bundle_viz_html.py` | fold a viz page into one double-clickable `.html`: the JSON inlined as `window.__DATA__`, every image as a `data:` URI. Writes `docs/standalone-build/` |
 
@@ -117,8 +116,8 @@ Standing on their own, needing none of the above:
 `imu_extract.py` needs `telemetry-parser`. Everything else is numpy,
 matplotlib and Pillow.
 
-The two `export_*_web.py` scripts write into `docs/`, not `aoi/`; `docs/README.md`
+The two `export_*_web.py` scripts write into `docs/`, not `analysis/aoi/`; `docs/README.md`
 says how to serve those pages and how to re-cut the video excerpt.
 
-Figures land in `aoi/` and `imu/`; what each CSV holds, and which columns carry
-a warning, is in `aoi/README.md`.
+Figures land in `analysis/aoi/` and `analysis/imu/`; what each CSV holds, and which columns carry
+a warning, is in `analysis/aoi/README.md`.

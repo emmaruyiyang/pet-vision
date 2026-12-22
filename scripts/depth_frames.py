@@ -4,7 +4,7 @@
 Checklist items 6 (openness over time) and 8 (obstacle share and distance
 distribution), plus the data behind the height-band attempt. Runs Depth
 Anything V2 beside the ADE20K segmenter on every pair and writes one row per
-panel to aoi/depth_metrics.csv.
+panel to analysis/aoi/depth_metrics.csv.
 
 WHAT THE DEPTH MODEL CAN AND CANNOT DO HERE -- read this before using the
 columns, it decides which ones are safe.
@@ -54,7 +54,7 @@ from aoi_frames import Segmenter, NAMES, DEFAULT_MODEL, load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
 PAIRED = ROOT / "frames_paired"
-OUT = ROOT / "aoi"
+OUT = ROOT / "analysis" / "aoi"
 
 DEPTH_MODEL = "depth-anything/Depth-Anything-V2-Metric-Outdoor-Small-hf"
 W, H, FOCAL = 1280, 720, 640.0

@@ -24,9 +24,9 @@ in, not a shelf in the world: a low elevation is the ground nearby AND the
 ground far away. Converting to the B0-B3 height bands needs distance, which
 needs depth estimation. See the work log.
 
-Output: aoi/elevation_shares.csv, one row per (pair_index, view, elev_bin)
+Output: analysis/aoi/elevation_shares.csv, one row per (pair_index, view, elev_bin)
 with the share of that band covered by each AOI group, and
-aoi/elev_azim_shares.csv, the same aggregated over frames on a 2D grid.
+analysis/aoi/elev_azim_shares.csv, the same aggregated over frames on a 2D grid.
 
 Usage
 -----
@@ -47,7 +47,7 @@ from aoi_frames import NAMES, Segmenter, DEFAULT_MODEL, load  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
 PAIRED = ROOT / "frames_paired"
-OUT = ROOT / "aoi"
+OUT = ROOT / "analysis" / "aoi"
 
 FRAME_W, FRAME_H = 1280, 720
 FOCAL = FRAME_W / 2.0                      # 90 deg horizontal

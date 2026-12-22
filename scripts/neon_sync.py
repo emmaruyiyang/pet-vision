@@ -20,7 +20,7 @@ Human vs dog: the two videos share a timeline, so seconds pair up. The mean
 paired difference is tested with a sign-flip permutation over 10 s blocks
 (neighbouring seconds are not independent). Descriptive, n = 5 per view.
 
-Writes neon_v1_analysis/
+Writes analysis/neon_v1/
     sync_1s.csv, sync_0.5s.csv       per-bin curves, both views
     sync_peaks.csv                   top 10 synchronised moments + 3 lowest 5 s stretches per view
     sync_summary.csv                 overall numbers

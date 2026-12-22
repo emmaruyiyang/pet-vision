@@ -9,8 +9,8 @@ average and which fight it.
 
 Two outputs, from one pass over the data:
 
-  aoi/21_gaze_by_scene.png   the condensed figure, one row per scene
-  aoi/scene_pick/            one heat-map panel per trial, plus scene.json,
+  analysis/aoi/21_gaze_by_scene.png   the condensed figure, one row per scene
+  analysis/aoi/scene_pick/            one heat-map panel per trial, plus scene.json,
                              the material for the interactive picker
 
 Dwell share is used here, not bias. Within one row the image is the same
@@ -18,7 +18,7 @@ photograph in all three conditions, so area share is identical across the row
 and subtracting it would shift all three bars by the same amount. Bias only
 earns its keep when comparing ACROSS scenes, which is what figure 14 does.
 
-Writes aoi/21_gaze_by_scene.png and aoi/scene_pick/.
+Writes analysis/aoi/21_gaze_by_scene.png and analysis/aoi/scene_pick/.
 
 Usage
 -----

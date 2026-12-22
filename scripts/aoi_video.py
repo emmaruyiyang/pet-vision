@@ -10,7 +10,7 @@ Output is 1920x1080 --
     +--------------------------------------------+
 
 The source is the combined export (1920x2160, human on top, dog below, already
-time-synchronised). The bars come from aoi/aoi_shares.csv, which is sampled at
+time-synchronised). The bars come from analysis/aoi/aoi_shares.csv, which is sampled at
 1 Hz, so they are interpolated up to --chart-fps and smoothed over --smooth
 seconds. Raw 1 Hz bars jump about so much that the real differences are hard to
 see; the smoothing window is stated on the chart so nobody reads it as raw.
@@ -45,7 +45,7 @@ plt.rcParams["font.sans-serif"] = ["PingFang SC", "Heiti SC",
 plt.rcParams["axes.unicode_minus"] = False
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
-AOI_DIR = ROOT / "aoi"
+AOI_DIR = ROOT / "analysis" / "aoi"
 SRC = Path("/Users/ruyiyang/Library/Mobile Documents/com~apple~CloudDocs/"
            "insta-360/export/pet-vision-combined.mp4")
 W, H_CHART = 1920, 540

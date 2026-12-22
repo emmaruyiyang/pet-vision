@@ -34,7 +34,7 @@ DOG = Path("/Users/ruyiyang/Library/Mobile Documents/com~apple~CloudDocs/"
            "insta-360/dog")
 CLIPS = [("013", DOG / "VID_20261025_084340_00_013.insv"),
          ("014", DOG / "VID_20261025_084340_00_014.insv")]
-OUT = Path(__file__).resolve().parent.parent  / "imu"
+OUT = Path(__file__).resolve().parent.parent  / "analysis" / "imu"
 
 
 def read_clip(path):

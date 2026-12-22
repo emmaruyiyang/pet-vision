@@ -52,9 +52,9 @@
   <header>
     <div class="eyebrow">SCI 6384 · Towards a New Science of Design</div>
     <h1>Pet Vision<br><b>Motion visualisations</b></h1>
-    <div class="sub">Three pages that play back in the browser. Everything they draw comes from
-      files that already exist — <code>aoi/</code>, <code>viewer/data/</code>,
-      <code>imu/</code> and the Neon recordings. No new model, nothing re-segmented.</div>
+    <div class="sub">Two pages that play back in the browser. Everything they draw comes from
+      files that already exist — <code>analysis/aoi/</code>, <code>analysis/imu/</code>
+      and the Neon recordings. No new model, nothing re-segmented.</div>
   </header>
 
   <div class="list">
@@ -65,7 +65,7 @@
         <p>The four-minute walk as each participant watched it, at human eye height or at the
           dog's. Choose a viewpoint, or both side by side, and any of the five participants, and the video plays with
           their gaze on it: a moving heat map of where the selected people are looking now, and
-          each one's live scanpath, drawn the same way as on page 03.</p>
+          each one's live scanpath.</p>
         <div class="src">From <code>pupil_eye_tracking/version1_processed/*/gaze.csv</code>
           via <code>scripts/export_gaze_live_web.py</code> · n = 5</div>
       </div>
@@ -79,23 +79,8 @@
           and every readout advancing with the picture: composition shares, openness, obstacle
           cover, divergence between the two views, IMU motion and turn rate. The timeline is
           clickable.</p>
-        <div class="src">From <code>aoi/aoi_shares.csv</code> · <code>aoi/depth_metrics.csv</code>
-          · <code>aoi/divergence_tv.csv</code> · <code>imu/imu.csv</code> · <code>imu/stops.csv</code></div>
-      </div>
-    </a>
-
-    <a class="item" href="gaze-by-scene/">
-      <span class="num">03</span>
-      <div>
-        <h2>Gaze by scene <em>Heat map + scanpath</em> <span class="arrow">→</span></h2>
-        <p>All 19 trials, switched by scene. Pick a scene and its three conditions — human eye
-          height, dog eye height, dog height through a dichromat transform — sit side by side.
-          The View control swaps every plate between the aggregate heat map, which shows where
-          the time went, and the live scanpath, which keeps the order it went in. Under each:
-          the dwell stripe, and each class's dwell share with how far it sits from that class's
-          share of the image.</p>
-        <div class="src">From <code>viewer/data/*.gaze_px.csv</code> + <code>eyetracking_n1/P01_trials.csv</code>
-          + <code>aoi/gaze_aoi_shares.csv</code> · n = 1 (P01)</div>
+        <div class="src">From <code>analysis/aoi/aoi_shares.csv</code> · <code>analysis/aoi/depth_metrics.csv</code>
+          · <code>analysis/aoi/divergence_tv.csv</code> · <code>analysis/imu/imu.csv</code> · <code>analysis/imu/stops.csv</code></div>
       </div>
     </a>
   </div>

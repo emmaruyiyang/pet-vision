@@ -17,7 +17,7 @@ from scipy.ndimage import gaussian_filter
 
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "pupil_eye_tracking" / "version1_processed"
-OUT = ROOT / "neon_v1_analysis"
+OUT = ROOT / "analysis" / "neon_v1"
 SCENE_DIR = ROOT / "questionaire" / "scene_board"
 FRAMES = ROOT / "questionaire" / "scene_frames"
 # The two stimuli, copied from the KINGSTON drive into stimulus_video/ (git-ignored).

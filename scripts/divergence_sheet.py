@@ -44,7 +44,7 @@ from aoi_plots import AOI_DIR, SEDENTARY, INK, MUTED, HUMAN, DOG, load  # noqa: 
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
 PAIRED = ROOT / "frames_paired"
-OUT = ROOT / "aoi"
+OUT = ROOT / "analysis" / "aoi"
 
 
 def pick(names, data, n, min_gap, keep_sedentary, bad):

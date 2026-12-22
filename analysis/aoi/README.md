@@ -1,4 +1,4 @@
-# What is in `aoi/`
+# What is in `analysis/aoi/`
 
 Every figure in this project is drawn from one of the CSVs below, and nothing
 is drawn from numbers that live only inside a script. If you want a different

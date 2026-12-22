@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Do the two views synchronise at the same moments?
 
-Reads neon_v1_analysis/sync_1s.csv and sync_peaks.csv / sync_lows.csv (from
+Reads analysis/neon_v1/sync_1s.csv and sync_peaks.csv / sync_lows.csv (from
 neon_sync.py) and relates the human-view and dog-view synchrony z:
 
   * r over all 240 seconds (raw and 3 s smoothed), with a p from circular
@@ -12,7 +12,7 @@ neon_sync.py) and relates the human-view and dog-view synchrony z:
     the 10 fall within +-2 s of one of the other view's 10;
   * r between the two views across the union of the 20 peak (or low) seconds.
 
-Writes neon_v1_analysis/sync_crossview.csv and sync_crossview.png (one dot per
+Writes analysis/neon_v1/sync_crossview.csv and sync_crossview.png (one dot per
 second, human z against dog z, with each view's 10 most / least synchronised
 seconds marked), and prints a summary.
 """
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr, spearmanr
 
-OUT = Path(__file__).resolve().parent.parent / "neon_v1_analysis"
+OUT = Path(__file__).resolve().parent.parent / "analysis" / "neon_v1"
 rng = np.random.default_rng(0)
 
 

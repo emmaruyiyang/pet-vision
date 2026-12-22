@@ -18,7 +18,7 @@ long-wavelength cone (555 nm) sits near the human L cone (560) rather than the
 M cone (530); the protanope column shows how much that choice moves things, and
 it moves reds a lot.
 
-Writes aoi/10_colour_collapse.png.
+Writes analysis/aoi/10_colour_collapse.png.
 """
 
 import argparse

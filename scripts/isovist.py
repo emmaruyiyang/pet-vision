@@ -22,7 +22,7 @@ that ratio back at you. And the depth they rest on is near-field only -- see
 depth_frames.py for the audit. Rays that end in sky have no depth at all and
 are drawn as open, to the edge of the fan, rather than given a number.
 
-Writes aoi/11_isovist.png.
+Writes analysis/aoi/11_isovist.png.
 
 Usage
 -----

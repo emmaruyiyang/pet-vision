@@ -40,7 +40,7 @@ from segment_frames import AOI as BASE_AOI, build_lookup  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
 PAIRED = ROOT / "frames_paired"
-OUT = ROOT / "aoi"
+OUT = ROOT / "analysis" / "aoi"
 
 # the dog's own body and other animals; see the module docstring
 AOI = dict(BASE_AOI)

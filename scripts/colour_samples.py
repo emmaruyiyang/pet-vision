@@ -18,7 +18,7 @@ standing in for the dog, because the dog's long-wave cone at 555 nm sits near
 the human L cone at 560 nm. It answers "can these two be told apart", not
 "what does a dog see". Nobody knows what a dog sees.
 
-Writes aoi/20_colour_samples.png.
+Writes analysis/aoi/20_colour_samples.png.
 
 Usage
 -----

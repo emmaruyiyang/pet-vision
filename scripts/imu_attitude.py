@@ -2,7 +2,7 @@
 """Two more IMU figures: where the body pointed, and how hard it was moving.
 
 Checklist items 15 (attitude rose) and 14 (motion time series). Both read
-imu/imu.csv and neither needs segmentation, the reshoot, or eye tracking.
+analysis/imu/imu.csv and neither needs segmentation, the reshoot, or eye tracking.
 
 WHAT THESE ARE NOT. The camera rides on a back harness, so every angle here is
 the BODY, not the head. A dog lowering its nose to the pavement barely moves
@@ -22,7 +22,7 @@ taken straight from the accelerometer, with no integration anywhere. The
 motion figure plots acceleration magnitude, a proxy for gait vigour, and the
 instantaneous turn rate -- both raw, neither integrated.
 
-Writes imu/05_attitude_rose.png and imu/06_motion_profile.png.
+Writes analysis/imu/05_attitude_rose.png and analysis/imu/06_motion_profile.png.
 """
 
 import argparse

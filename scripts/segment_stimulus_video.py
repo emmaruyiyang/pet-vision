@@ -16,7 +16,7 @@ model's 512x512 input, and the logits are resized to 256x144 -- the video's own
 16:9 -- before the argmax. A label cell is 7.5 x 7.5 stimulus px, well under the
 gaze error (~1.5-2 deg, ~100 px).
 
-Writes, per video, aoi/stimulus_seg/<view>_labels.npz:
+Writes, per video, analysis/aoi/stimulus_seg/<view>_labels.npz:
     labels  uint8 (n, 144, 256)  ADE20K class id per cell
     t       float32 (n,)         seconds into the video
     names   ADE20K id -> label
@@ -35,7 +35,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "aoi" / "stimulus_seg"
+OUT = ROOT / "analysis" / "aoi" / "stimulus_seg"
 SRC = ROOT / "stimulus_video"   # copied from the KINGSTON drive; git-ignored
 VIDEOS = {"human": SRC / "human-vision-169.mp4", "pet": SRC / "pet-vision-169.mp4"}
 MODEL = "nvidia/segformer-b4-finetuned-ade-512-512"

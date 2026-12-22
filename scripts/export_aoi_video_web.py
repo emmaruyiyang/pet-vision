@@ -10,14 +10,14 @@ Row i of aoi_shares.csv was sampled at t = i + 0.5 s; that half second is kept
 in `t_s` rather than rounded away, and the viewer interpolates between rows.
 
 The dog's own fur (`animal`) is dropped and both panels renormalised, same as
-every figure in aoi/.
+every figure in analysis/aoi/.
 """
 import argparse, csv, json
 from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-AOI = ROOT / "aoi"
+AOI = ROOT / "analysis" / "aoi"
 OUT = ROOT / "docs" / "live-aoi"
 
 ap = argparse.ArgumentParser()
@@ -71,7 +71,7 @@ diverg = {"t": [float(x["t_s"]) for x in div],
 
 # ---- IMU, averaged into the same 1 Hz bins ---------------------------------
 it, imot, iturn = [], [], []
-with (ROOT / "imu" / "imu.csv").open() as fh:
+with (ROOT / "analysis" / "imu" / "imu.csv").open() as fh:
     for r in csv.DictReader(fh):
         t = float(r["t_total_s"])
         if lo <= t < hi:
@@ -87,7 +87,7 @@ for b in range(len(bins) - 1):
 imu = {"t": [float(b) + 0.5 for b in bins[:-1]], "motion": motion, "turn_dps": turn}
 
 stops = [{"start_s": float(r["start_s"]), "end_s": float(r["end_s"])}
-         for r in csv.DictReader((ROOT / "imu" / "stops.csv").open())
+         for r in csv.DictReader((ROOT / "analysis" / "imu" / "stops.csv").open())
          if float(r["end_s"]) > lo and float(r["start_s"]) < hi]
 
 json.dump({"start_s": lo, "duration_s": a.duration, "groups": keep,

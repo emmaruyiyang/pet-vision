@@ -22,7 +22,7 @@ ITEM 10, the 2x2. Species x indoor/outdoor, as the checklist asks.
   the same thing and the figure says so on its face. A second indoor location
   would fix this and costs one short shoot.
 
-Writes aoi/16_paired_delta.png and aoi/17_two_by_two.png.
+Writes analysis/aoi/16_paired_delta.png and analysis/aoi/17_two_by_two.png.
 
 Usage
 -----

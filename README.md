@@ -14,8 +14,8 @@ domain means <code>emmaruyiyang.github.io/pet-vision/</code> redirects here.</su
 
 | | |
 | --- | --- |
-| **Gaze by scene** | 19 trials, three conditions each (human height, dog height, dog height through a dichromat transform). Every trial as an aggregate heat map and as a live scanpath, with dwell measured against how much of the image each class covers. |
 | **Human / dog live AOI** | Five minutes of the walk, both viewpoints side by side, with composition, openness, obstacle cover, divergence and IMU motion advancing with the picture. |
+| **Live gaze on the walk** | The four-minute walk at human or dog eye height, played with five participants' gaze on it: a moving heat map and each one's live scanpath. |
 
 ## What is here
 
@@ -23,10 +23,11 @@ domain means <code>emmaruyiyang.github.io/pet-vision/</code> redirects here.</su
 | --- | --- |
 | [`docs/`](docs/) | the published site — both pages, their data and the video. [`docs/README.md`](docs/README.md) explains how to run it locally and how to rebuild it |
 | [`scripts/`](scripts/) | every script that produces a figure or a CSV, in run order. [`scripts/README.md`](scripts/README.md) |
-| [`aoi/`](aoi/) | the CSVs everything is drawn from, and the figures. [`aoi/README.md`](aoi/README.md) says what one row is, and which columns carry a warning |
-| [`imu/`](imu/) | 20 Hz body motion, and the walking stops found in it |
+| [`analysis/`](analysis/) | every CSV and figure the scripts write, one folder per study: |
+| &emsp;[`aoi/`](analysis/aoi/) | the walk: the CSVs everything is drawn from, and the figures. [`analysis/aoi/README.md`](analysis/aoi/README.md) says what one row is, and which columns carry a warning |
+| &emsp;[`imu/`](analysis/imu/) | 20 Hz body motion, and the walking stops found in it |
+| &emsp;[`neon_v1/`](analysis/neon_v1/) | the five-participant Neon study: gaze height, gazed-at objects, scenes and synchrony |
 | [`eyetracking_n1/`](eyetracking_n1/) | the stimuli as shown, and the trial table |
-| [`viewer/`](viewer/) | the tool used to mark trial boundaries, and gaze mapped into stimulus pixels |
 
 ## Read it with these in mind
 

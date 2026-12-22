@@ -26,8 +26,8 @@ six of them a mean difference is a description of these six, not an estimate
 for a population. No p-values are printed for that reason -- the per-scene
 column is the evidence, and it is shown.
 
-Writes aoi/gaze_aoi_shares.csv, aoi/14_gaze_aoi_bias.png and
-aoi/15_gaze_aoi_stack.png (checklist item 19).
+Writes analysis/aoi/gaze_aoi_shares.csv, analysis/aoi/14_gaze_aoi_bias.png and
+analysis/aoi/15_gaze_aoi_stack.png (checklist item 19).
 
 Usage
 -----

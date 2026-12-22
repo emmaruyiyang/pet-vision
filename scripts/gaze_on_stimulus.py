@@ -23,7 +23,7 @@ roughly the corner-estimation error -- tens of stimulus pixels, not single
 ones. Draw AOIs with that slack; do not score a target a reader could not
 separate from its neighbour at this precision.
 
-Writes aoi/12_gaze_heatmaps.png and aoi/13_scanpaths.png.
+Writes analysis/aoi/12_gaze_heatmaps.png and analysis/aoi/13_scanpaths.png.
 
 Usage
 -----

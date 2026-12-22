@@ -16,7 +16,7 @@ the two things the side view cannot:
 Sky does not appear in a plan view at all -- it is above this plane, and both
 measures count it.
 
-Writes aoi/25_openness_plan.png.
+Writes analysis/aoi/25_openness_plan.png.
 """
 
 from pathlib import Path

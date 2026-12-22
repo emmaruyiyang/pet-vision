@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures from aoi/aoi_shares.csv: what the two viewpoints actually contain.
+"""Figures from analysis/aoi/aoi_shares.csv: what the two viewpoints actually contain.
 
 No eye tracking here. These are composition measures -- the share of the frame
 each AOI group covers -- compared between the human panel and the dog panel at
@@ -18,7 +18,7 @@ Two things decide whether the headline number is honest:
    interval several times too narrow. The interval here is a moving-block
    bootstrap over 30 s blocks, which keeps the within-block correlation.
 
-Writes three PNGs to aoi/.
+Writes three PNGs to analysis/aoi/.
 """
 
 import argparse
@@ -31,7 +31,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
-AOI_DIR = ROOT / "aoi"
+AOI_DIR = ROOT / "analysis" / "aoi"
 INK, MUTED = "#1a1a1a", "#8a8a8a"
 HUMAN, DOG = "#2b6cb0", "#c05621"
 

@@ -18,8 +18,8 @@ into a heading (it drifts 145,000 deg over the walk -- see imu_attitude.py), so
 there is no way to lay these stops out in space. The axis is time. Saying
 otherwise would be drawing a route that was never measured.
 
-Writes aoi/stops_context.csv -- one row per stop, with its duration and the
-mean AOI composition of both panels while it lasted -- and aoi/09_stops.png.
+Writes analysis/aoi/stops_context.csv -- one row per stop, with its duration and the
+mean AOI composition of both panels while it lasted -- and analysis/aoi/09_stops.png.
 
 Usage
 -----

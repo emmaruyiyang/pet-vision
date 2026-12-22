@@ -4,7 +4,7 @@
 The two stimulus videos share a timeline but not a picture, so the views are
 compared through object classes. Every valid on-screen gaze sample is given the
 class under it, from the 5 Hz SegFormer-B4 / ADE20K segmentation of the video
-it was watching (aoi/stimulus_seg/, scripts/segment_stimulus_video.py), grouped
+it was watching (analysis/aoi/stimulus_seg/, scripts/segment_stimulus_video.py), grouped
 into the project's AOI classes (scripts/aoi_frames.py).
 
 Two numbers per class, as in gaze_aoi.py:
@@ -21,7 +21,7 @@ sigma 40 px around it. Findings that hold in both are the ones to trust.
 Every participant weighs the same: shares are computed per participant, then
 averaged. n = 5 per view; everyone but ruyi watched dog first.
 
-Writes neon_v1_analysis/objects_*.csv and objects_*.png.
+Writes analysis/neon_v1/objects_*.csv and objects_*.png.
 
 Usage
 -----
@@ -42,8 +42,8 @@ from aoi_frames import NAMES, build_lut  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "pupil_eye_tracking" / "version1_processed"
-SEG = ROOT / "aoi" / "stimulus_seg"
-OUT = ROOT / "neon_v1_analysis"
+SEG = ROOT / "analysis" / "aoi" / "stimulus_seg"
+OUT = ROOT / "analysis" / "neon_v1"
 SCENES = ROOT / "questionaire" / "scene_board" / "segments.json"
 VIDEO = {"human": str(ROOT / "stimulus_video" / "human-vision-169.mp4"),
          "pet": str(ROOT / "stimulus_video" / "pet-vision-169.mp4")}

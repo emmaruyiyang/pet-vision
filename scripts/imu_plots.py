@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figures from the dog-side IMU: motion, stops, and body attitude.
 
-Reads imu/imu.csv (written by imu_extract.py) and writes four PNGs.
+Reads analysis/imu/imu.csv (written by imu_extract.py) and writes four PNGs.
 
 Read them as BODY measures, not head measures. The camera is on a harness on
 the dog's back, so a lowered head does not show up directly. What shows up is
@@ -22,7 +22,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent   # the project, not scripts/
-IMU = ROOT / "imu"
+IMU = ROOT / "analysis" / "imu"
 RATE = 20.0
 INK, MUTED, ACCENT, WARM = "#1a1a1a", "#8a8a8a", "#2b6cb0", "#c05621"
 

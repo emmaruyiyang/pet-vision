@@ -10,7 +10,7 @@ Two readings, per participant and view (5 people, paired across views):
 1. Gaze y in the frame (screen coordinates): median, and % of frame height.
 
 2. Gaze relative to a per-frame GROUND LINE from the segmentation
-   (aoi/stimulus_seg/<view>_labels.npz, SegFormer-B4 / ADE20K, 5 Hz). The line
+   (analysis/aoi/stimulus_seg/<view>_labels.npz, SegFormer-B4 / ADE20K, 5 Hz). The line
    is where visible ground ends: for each label column, the topmost cell of the
    AOI group "ground" (floor, road, sidewalk, path, grass-free earth, stairs ...
    see aoi_frames.py); the frame's line is the median over the columns that
@@ -31,7 +31,7 @@ Two readings, per participant and view (5 people, paired across views):
    as ground at times, which pushes the line up. It is a scene-relative
    reference ("above or below the walkable surface"), not eye level.
 
-Writes neon_v1_analysis/gaze_height.csv (per participant x view),
+Writes analysis/neon_v1/gaze_height.csv (per participant x view),
 gaze_height_by_scene.csv, gaze_height.png, ground_line_check.png.
 
 Usage:  .venv/bin/python scripts/neon_gaze_height.py
@@ -48,7 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import neon_common as nc  # noqa: E402
 from aoi_frames import NAMES as AOI_NAMES, build_lut  # noqa: E402
 
-SEG = nc.ROOT / "aoi" / "stimulus_seg"
+SEG = nc.ROOT / "analysis" / "aoi" / "stimulus_seg"
 GROUND = AOI_NAMES.index("ground")
 MIN_COLS = 0.20
 

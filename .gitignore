@@ -18,7 +18,7 @@ stimulus_video/
 frames_paired/
 
 # 1.9 GB + 124 MB + 50 MB demo renders — rebuilt by scripts/aoi_video.py
-aoi/*.mp4
+analysis/aoi/*.mp4
 
 # 142 MB, and over GitHub's 100 MB per-file limit anyway
 deliverable/*.pptx

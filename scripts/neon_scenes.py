@@ -26,7 +26,7 @@ the representative frame under it is one moment of the scene. Scenes differ a
 lot in length (D 4 s ... G and H 60 s), and longer scenes give smoother, more
 alike maps, which lifts isc_r by itself.
 
-Writes neon_v1_analysis/scenes.csv and scenes_grid.png.
+Writes analysis/neon_v1/scenes.csv and scenes_grid.png.
 
 Usage:  .venv/bin/python scripts/neon_scenes.py [--light]   (--light: white-ground figure, scenes_grid_light.png)
 """

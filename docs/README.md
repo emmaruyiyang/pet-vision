@@ -2,9 +2,9 @@
 
 This folder is what GitHub Pages serves, which is why it is called `docs/` and not
 `viz/`: branch-based Pages can only publish from the repository root or from `/docs`.
-It holds the three motion visualisations and nothing else.
+It holds the two motion visualisations and nothing else.
 
-Three static pages that play back in the browser. Everything they draw comes from CSVs
+Two static pages that play back in the browser. Everything they draw comes from CSVs
 that already exist; no new model, nothing re-segmented.
 
 ```
@@ -14,10 +14,6 @@ docs/
 │   └── data.json         written by scripts/export_gaze_live_web.py
 ├── live-aoi/             ② the walk: video + per-second indicators
 │   └── data.json         written by scripts/export_aoi_video_web.py
-├── gaze-by-scene/        ③ stimulus gaze: heat map + scanpath
-│   ├── data.json         written by scripts/export_gaze_web.py
-│   ├── stim/             19 stimuli, downscaled
-│   └── heat/             19 heat maps, rendered separately
 ├── media/
 │   ├── walk-05-10.mp4    74 MiB — the one copy, shared by both uses
 │   ├── walk-human-960.mp4  45 MiB — human-height stimulus, 960x540
@@ -28,7 +24,7 @@ docs/
 ```
 
 This folder is self-contained: it is the whole site, about 160 MB, and nothing in it reaches up into
-the project. The three scripts that write into it stay in `scripts/` with the rest.
+the project. The two scripts that write into it stay in `scripts/` with the rest.
 
 ```bash
 python3 docs/serve.py          # http://localhost:8777
@@ -43,8 +39,7 @@ The pages are plain HTML; the only reason they need a server is `fetch("data.jso
 the file:// origin blocks. To fold that away:
 
 ```bash
-python3 scripts/bundle_viz_html.py              # both
-python3 scripts/bundle_viz_html.py gaze-by-scene
+python3 scripts/bundle_viz_html.py
 ```
 
 It writes to `docs/standalone-build/`, which is generated and git-ignored — publishing the
@@ -52,7 +47,6 @@ site does not need it, because `fetch` works fine over http:
 
 | File | Size | Needs anything beside it |
 | --- | --- | --- |
-| `gaze-by-scene.html` | 5.1 MB | no — all 38 stimulus and heat-map images are inlined as `data:` URIs |
 | `human-dog-live-aoi.html` | 93 KB | yes, `walk-05-10.mp4`, which the bundler copies in beside it |
 
 The video stays a real file on purpose. Base64 would make it ~100 MB of text to parse before
@@ -60,9 +54,8 @@ the first frame, and some browsers refuse a media `data:` URI that large. It cos
 over file:// the browser reads the file directly, so seeking works — which is exactly what
 it cannot do under `python3 -m http.server`.
 
-Both pages prefer an injected `window.__DATA__` and fall back to `fetch`, so the sources in
-`gaze-by-scene/` and `live-aoi/` keep working under the server unchanged. Re-run the bundler
-after editing either page.
+The page prefers an injected `window.__DATA__` and falls back to `fetch`, so the source in
+`live-aoi/` keeps working under the server unchanged. Re-run the bundler after editing it.
 
 ---
 
@@ -73,8 +66,8 @@ playing with the gaze of whichever participants are selected. Two layers, either
 
 | Layer | What it shows |
 | --- | --- |
-| Heat map | the selected participants' gaze over the last *Heat window* seconds (default 2 s), or since the start; Gaussian σ = 60 stimulus px, `inferno`, alpha .55, normalised per frame — the same look as page ③ |
-| Scanpath | per participant, page ③'s trail (1.5 px core over a dark 3.4 px casing, fading over *Trail* seconds) and dwell ring, in that participant's colour — P1 cyan, P2 green, P3 pink, P4 white, P5 lavender; with more than one selected, each ring is also labelled |
+| Heat map | the selected participants' gaze over the last *Heat window* seconds (default 2 s), or since the start; Gaussian σ = 60 stimulus px, `inferno`, alpha .55, normalised per frame |
+| Scanpath | per participant, a trail (1.5 px core over a dark 3.4 px casing, fading over *Trail* seconds) and dwell ring, in that participant's colour — P1 cyan, P2 green, P3 pink, P4 white, P5 lavender; with more than one selected, each ring is also labelled |
 
 A third tab, **Side by side**, plays both videos next to each other on one clock (the human
 video leads; the dog video is snapped back whenever it drifts more than 80 ms), with one set of
@@ -132,12 +125,12 @@ in this project anyway.
 
 | Area | What it shows | From |
 | --- | --- | --- |
-| Paired bars | each AOI class's share of each frame, both views | `aoi/aoi_shares.csv` |
-| Openness / obstacle / nearest ground | monocular depth metrics | `aoi/depth_metrics.csv` |
-| Divergence | total-variation distance between the two compositions | `aoi/divergence_tv.csv` |
-| Motion / turn rate | 20 Hz IMU, averaged into the same 1 s bins | `imu/imu.csv` |
-| Timeline grey band | a walking stop | `imu/stops.csv` |
-| Timeline amber band | that second was judged dark or occluded | `aoi/divergence_tv.csv` |
+| Paired bars | each AOI class's share of each frame, both views | `analysis/aoi/aoi_shares.csv` |
+| Openness / obstacle / nearest ground | monocular depth metrics | `analysis/aoi/depth_metrics.csv` |
+| Divergence | total-variation distance between the two compositions | `analysis/aoi/divergence_tv.csv` |
+| Motion / turn rate | 20 Hz IMU, averaged into the same 1 s bins | `analysis/imu/imu.csv` |
+| Timeline grey band | a walking stop | `analysis/imu/stops.csv` |
+| Timeline amber band | that second was judged dark or occluded | `analysis/aoi/divergence_tv.csv` |
 
 The bars list every AOI class whose share peaks above 3% of either frame somewhere in the
 excerpt — seven of the ten here. The three that do not clear it (`door`, `vehicle`,
@@ -152,7 +145,7 @@ differences disappear. Each indicator's bar range is the p98 of that series over
 excerpt, printed under the bar, rather than an invented 0–1.
 
 The dog's own fur (`animal`) is dropped and both panels renormalised, same as every figure
-in `aoi/`.
+in `analysis/aoi/`.
 
 Regenerate, including for a different stretch of the walk:
 
@@ -170,51 +163,3 @@ python3 scripts/export_aoi_video_web.py --start 300 --duration 300
 
 Change `--start` and you must also change the `<source>` filename in
 `live-aoi/index.html` and the paragraph at the bottom that names the window.
-
-## ③ `gaze-by-scene/` — heat map + scanpath
-
-All 19 trials, switched by scene. Pick a scene and its three conditions — human eye height,
-dog eye height, dog height through a dichromat transform — sit side by side in one row, one
-column each. A condition a scene never got keeps its column and says "never shown", so the
-three plates stay in the same place as you move between scenes.
-
-The **View** control swaps every plate between two readings of the same trial. It opens on
-the heat map — the settled answer for a trial — and the scanpath is the second look, at how
-he got there.
-
-* **Heat map** — the trial summed over its whole duration, rendered separately into
-  `gaze-by-scene/heat/`. Each plate is normalised **within itself**, so colour says where he
-  looked in that plate and never how much against the plate beside it.
-* **Scanpath** — the live trace. The bright point is gaze now, the trail behind it fades over
-  an adjustable 0.3–8 s, and the ring radius tracks how still gaze has been over the last
-  250 ms: wide ring ≈ fixation, thin line = saccade. A plate whose trial has ended draws its
-  whole path. Space plays and pauses, arrows step ±0.5 s.
-
-`H` toggles between the two. Playback controls dim in heat map view, because nothing moves.
-
-Under each plate, the same numbers either way: a stripe splitting that trial's dwell across
-classes, then the top five classes reaching 1% dwell, each with its dwell share and, on the
-right, **dwell minus the class's share of the image, in percentage points** — `+31` means it
-took 31 points more of his time than its area alone would predict.
-
-Two things to read it with:
-
-* The homography is estimated from the monitor's own outline, not from AprilTags, so a
-  fixation is good to tens of stimulus pixels, not single ones.
-* The rectified screen comes out at aspect 1.43 against the stimulus's 1.78
-  (`viewer/data/<session>.surface.json`), so **vertical** positions in this session are
-  compressed by about 20%; horizontal is unaffected.
-* n = 1 (P01). This is the pipeline running end to end, not a population result.
-
-Re-export the data:
-
-```bash
-python3 scripts/export_gaze_web.py
-```
-
-It reads `viewer/data/<session>.gaze_px.csv` (already mapped into stimulus pixels),
-`eyetracking_n1/P01_trials.csv` (trial boundaries), `aoi/gaze_aoi_shares.csv` (per-trial AOI
-shares) and `<session>.surface.json` (the aspect figure above), decimates gaze to ~60 Hz,
-writes a 1280 px copy of each stimulus into `gaze-by-scene/stim/`, and emits
-`gaze-by-scene/data.json`. It links each trial to its heat map by `<slug>__<condition>.jpg`;
-the heat maps themselves are rendered elsewhere and live in `gaze-by-scene/heat/`.

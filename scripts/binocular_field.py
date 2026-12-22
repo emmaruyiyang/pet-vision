@@ -15,7 +15,7 @@ They are literature values, and the figure says so on its face:
   so the human binocular edge is drawn as a band, not a line.
 
 What IS measured is the composition: the paired footage is already binned by
-azimuth in aoi/elev_azim_shares.csv, and its bin edges fall exactly on +-30
+azimuth in analysis/aoi/elev_azim_shares.csv, and its bin edges fall exactly on +-30
 and +-45, so the dog's binocular wedge is the four central bins and its
 monocular wings are the two outer ones, with nothing to interpolate.
 
@@ -30,7 +30,7 @@ tan e1) for a pinhole camera, not treated as equal: at 90 deg HFOV the outer
 azimuth bins are far wider in pixels than the central ones, and an unweighted
 mean would understate the wings by about a third.
 
-Writes aoi/19_binocular_field.png.
+Writes analysis/aoi/19_binocular_field.png.
 
 Usage
 -----

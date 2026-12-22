@@ -23,7 +23,7 @@ forward 90 degree wedge seen from above, with the two thresholds as arcs. It
 carries the one fact a section cannot -- that the field is a wedge and not a
 hemisphere, which is why neither measure is a sky view factor.
 
-Writes aoi/24_openness_diagram.png.
+Writes analysis/aoi/24_openness_diagram.png.
 """
 
 import numpy as np

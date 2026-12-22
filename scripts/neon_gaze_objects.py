@@ -7,7 +7,7 @@ class under it, from the 5 Hz SegFormer-B4 / ADE20K segmentation of the video
 it was watching (analysis/aoi/stimulus_seg/, scripts/segment_stimulus_video.py), grouped
 into the project's AOI classes (scripts/aoi_frames.py).
 
-Two numbers per class, as in gaze_aoi.py:
+Two numbers per class:
   DWELL  share of gaze samples on the class: what people looked at
   BIAS   dwell minus the class's AREA share of the frames they were looking at:
          positive = the class pulled gaze beyond its size on screen. This is the

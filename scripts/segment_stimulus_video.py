@@ -7,7 +7,7 @@ one picture -- the cameras sit at 1.6 m and 0.45 m -- so the two views can only
 be compared through the classes, never pixel by pixel.
 
 Same model and the same class grouping as the rest of the project
-(aoi_frames.py, gaze_aoi.py): SegFormer-B4 trained on ADE20K. The RAW ADE20K
+(aoi_frames.py): SegFormer-B4 trained on ADE20K. The RAW ADE20K
 class id is stored, not the AOI group, so a finer grouping (person, dog,
 stairs, signboard...) can be made later without re-running the model.
 

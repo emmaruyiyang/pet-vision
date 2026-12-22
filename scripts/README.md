@@ -45,34 +45,19 @@ a chart never costs half an hour.
                    imu_plots.py        imu_attitude.py
 ```
 
-The first eye-tracking study (one participant, photographs), separate from both.
-Its inputs — `viewer/`, `eyetracking_n1/`, `stimulus_pairs/` and `build_stimuli.py` — were removed in December 2026, so this
-branch can no longer be rerun; what it produced stays in `analysis/aoi/` (figures
-12–15, 18, 21 and their CSVs). To bring the inputs back:
-`git checkout 0e0fe7e^ -- viewer` and
-`git checkout 0e0fe7e -- eyetracking_n1 stimulus_pairs scripts/build_stimuli.py`.
+The first eye-tracking study (one participant, photographs) was removed in December
+2026: its inputs, its scripts and its figures. To bring it back, from the last commits
+that held each piece:
 
-```
-      data/pupil_eye_tracking/<session>/        (Neon native recording)
-                    │
-        viewer/export_data.py   (→ viewer/data/<session>.json)
-        screen_trace.py         (→ viewer/data/<session>.trace.json, optional)
-        screen_homography.py    (→ viewer/data/<session>.gaze_px.csv)
-                    │                        │
-             viewer/serve.py → the viewer,   │  gaze in STIMULUS pixels
-             where trial boundaries are      │
-             marked by hand                  │
-             (→ eyetracking_n1/P01_trials.csv)
-                    └───────────┬────────────┘
-                                │
-   gaze_on_stimulus.py      gaze_aoi.py          gaze_headmotion.py
-   (→ 12_gaze_heatmaps,     (→ gaze_aoi_shares.csv,  (→ head_motion.csv,
-      13_scanpaths)            14_gaze_aoi_bias,        18_head_motion)
-                               15_gaze_aoi_stack)
+```bash
+git checkout 0e0fe7e^ -- viewer
+git checkout 0e0fe7e -- eyetracking_n1 stimulus_pairs scripts/build_stimuli.py
+git checkout f79393d -- scripts/gaze_on_stimulus.py scripts/gaze_aoi.py scripts/gaze_by_scene.py \
+  scripts/gaze_headmotion.py scripts/screen_trace.py scripts/screen_homography.py
 ```
 
-Both halves are needed: the homography gives the SPACE (which stimulus pixel),
-the marking gives the TIME (which trial). Neither alone produces a figure.
+Its figures (12–15, 18, 21, 23, `gaze_aoi_shares.csv`, `head_motion.csv`, `scene_pick/`)
+are in `analysis/aoi/` at `f79393d`.
 
 Standing on their own, needing none of the above:
 
@@ -103,13 +88,8 @@ Standing on their own, needing none of the above:
 | `imu_attitude.py` | the tilt rose and the motion profile |
 | `dog_vision_figure.py` | target–background separation under the dichromat transform |
 | `colour_samples.py` | the same eight pairs as pictures rather than numbers, plus one real stimulus before and after — what "loses 86% of its separation" looks like |
-| `screen_trace.py` | screen brightness and change traces for one Pupil session, as a hint layer for marking trial boundaries in the viewer |
-| `screen_homography.py` | find the monitor's four corners per frame and map gaze into stimulus pixels. `--montage` rectifies a few frames so the geometry can be checked by eye |
 | `binocular_field.py` | item 4: what sits in the dog's monocular wings (30-45 deg) against its binocular wedge, beside a schematic of both species' fields. The field angles are literature values, not measured here |
 | `walk_contrasts.py` | items 7 and 10: the paired dog-minus-human difference second by second with its block-bootstrap CI, and the species x indoor/outdoor violins (whose indoor half is one scene, and says so) |
-| `gaze_headmotion.py` | item 22: head angular speed per trial from the Neon's own gyroscope — a null result by design, there to rule head motion out |
-| `gaze_aoi.py` | items 19 and the quantitative half of 18: segments the stimuli, scores each gaze sample by semantic class, and reports dwell share minus area share so the two heights can be compared although they frame different amounts of ground |
-| `gaze_on_stimulus.py` | items 18 and 21: heat maps and scanpaths on the stimulus, one row per scene and one column per condition, so a scene's human / dog / dichromat versions sit side by side |
 | `export_aoi_video_web.py` | the data half of `docs/live-aoi/`: composition, depth, divergence and IMU for one excerpt of the walk, keyed on source time |
 | `bundle_viz_html.py` | fold a viz page into one double-clickable `.html`: the JSON inlined as `window.__DATA__`, every image as a `data:` URI. Writes `docs/standalone-build/` |
 
